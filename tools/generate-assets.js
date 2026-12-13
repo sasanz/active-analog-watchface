@@ -21,7 +21,7 @@ function tickRing() {
   let s = '';
   for (let i = 0; i < 60; i++) {
     const a = i * 6;
-    const r1 = 196, r2 = i % 5 === 0 ? 205 : 201;
+    const r1 = 212, r2 = i % 5 === 0 ? 222 : 217;
     const p1 = pt(r1, a), p2 = pt(r2, a);
     s += '<line x1="' + f(p1[0]) + '" y1="' + f(p1[1]) + '" x2="' + f(p2[0]) + '" y2="' + f(p2[1]) + '" stroke="#6E747A" stroke-width="' + (i % 5 === 0 ? 1.4 : 0.9) + '" stroke-linecap="round"/>';
   }
@@ -34,40 +34,21 @@ function batons() {
   for (let k = 0; k < hours.length; k++) {
     const h = hours[k];
     const len = h === 6 ? 12 : 22;
-    const p1 = pt(198, h * 30), p2 = pt(198 - len, h * 30);
+    const p1 = pt(210, h * 30), p2 = pt(210 - len, h * 30);
     s += '<line x1="' + f(p1[0]) + '" y1="' + f(p1[1]) + '" x2="' + f(p2[0]) + '" y2="' + f(p2[1]) + '" stroke="#C8CCD0" stroke-width="2.5" stroke-linecap="butt"/>';
   }
   return s;
 }
 
-function bezelNumerals() {
-  let s = '';
-  const labels = ['10', '20', '30', '40', '50'];
-  const hours = [2, 4, 6, 8, 10];
-  for (let k = 0; k < hours.length; k++) {
-    const p = pt(203, hours[k] * 30);
-    s += '<text x="' + f(p[0]) + '" y="' + f(p[1]) + '" font-size="9" font-family="Helvetica,Arial,sans-serif" fill="#8A9096" text-anchor="middle" dominant-baseline="central">' + labels[k] + '</text>';
-  }
-  return s;
-}
-
 function subdial() {
-  const cx = 225, cy = 315, R = 52;
+  const cx = 225, cy = 322, R = 54;
   let s = '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="#5A5E63" stroke-width="2"/>';
   for (let i = 0; i < 36; i++) {
     const a = i * 10;
-    const x1 = cx + 44 * Math.sin(a * D), y1 = cy - 44 * Math.cos(a * D);
-    const x2 = cx + 50 * Math.sin(a * D), y2 = cy - 50 * Math.cos(a * D);
+    const x1 = cx + 46 * Math.sin(a * D), y1 = cy - 46 * Math.cos(a * D);
+    const x2 = cx + 52 * Math.sin(a * D), y2 = cy - 52 * Math.cos(a * D);
     s += '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2) + '" y2="' + f(y2) + '" stroke="#5A5E63" stroke-width="1"/>';
   }
-  s += '<g stroke="#F5F7FA" stroke-width="1.6" fill="none" stroke-linecap="round">';
-  s += '<circle cx="226" cy="285" r="2.4" fill="#F5F7FA" stroke="none"/>';
-  s += '<line x1="225" y1="288.5" x2="223.5" y2="295"/>';
-  s += '<line x1="223.5" y1="295" x2="219.5" y2="301.5"/>';
-  s += '<line x1="223.5" y1="295" x2="227.5" y2="301"/>';
-  s += '<line x1="224.6" y1="291" x2="228.6" y2="294.5"/>';
-  s += '<line x1="224.6" y1="291" x2="220.4" y2="294.5"/>';
-  s += '</g>';
   return s;
 }
 
@@ -75,16 +56,12 @@ function dialSvg() {
   return OPEN
     + '<rect x="0" y="0" width="450" height="450" fill="#0B0B0D"/>'
     + '<circle cx="225" cy="225" r="223" fill="#0B0B0D"/>'
-    + '<circle cx="225" cy="225" r="218.5" fill="none" stroke="#9AA0A6" stroke-width="13" opacity="0.85"/>'
-    + '<circle cx="225" cy="225" r="212" fill="none" stroke="#4A4E52" stroke-width="1"/>'
-    + '<polygon points="219,212 231,212 225,223" fill="#0B0B0D"/>'
-    + bezelNumerals()
     + tickRing()
     + batons()
     + '<g font-family="Times New Roman,Georgia,serif" font-size="26" font-weight="300" fill="#C8CCD0" text-anchor="middle" dominant-baseline="central" letter-spacing="1">'
-    + '<text x="225" y="62">XII</text>'
-    + '<text x="382" y="225">III</text>'
-    + '<text x="68" y="225">IX</text>'
+    + '<text x="225" y="52">XII</text>'
+    + '<text x="392" y="225">III</text>'
+    + '<text x="58" y="225">IX</text>'
     + '</g>'
     + subdial()
     + '</svg>';
@@ -118,10 +95,9 @@ async function buildPreview() {
   const ss = await layer('hand_second.png', 210);
   const overlay = OPEN
     + '<g font-family="Helvetica,Arial,sans-serif" text-anchor="middle" dominant-baseline="central">'
-    + '<text x="200" y="120" font-size="16" fill="#B8BCC0">THU</text>'
-    + '<text x="172" y="151" font-size="17" fill="#B8BCC0" text-anchor="end">FEB</text>'
-    + '<text x="182" y="151" font-size="17" fill="#E53935" text-anchor="start">08</text>'
-    + '<text x="225" y="333" font-size="18" fill="#E8EAED">92</text>'
+    + '<text x="225" y="110" font-size="20" fill="#C8CCD0">SUN</text>'
+    + '<text x="214" y="146" font-size="22" fill="#C8CCD0" text-anchor="end">DEC</text>'
+    + '<text x="220" y="146" font-size="22" fill="#E53935" text-anchor="start">13</text>'
     + '</g></svg>';
   const ov = await sharp(Buffer.from(overlay)).resize(SIZE, SIZE).png().toBuffer();
   await sharp(dial)

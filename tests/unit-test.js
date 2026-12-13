@@ -164,19 +164,22 @@ counted('watchface.xml: binds all required WFF data sources', () => {
    */
   const xml = fs.readFileSync(WATCHFACE_XML, 'utf8');
 
-  // Non-time sources are explicit expression= bindings and stay strict.
+  // Non-time sources are now inline text bindings inside <Font> elements
+  // (the WFF v2 text-content form), not expression= attributes.
   const sources = [
     '[DAY_OF_WEEK_S]',
     '[MONTH_S]',
     '[DAY_Z]',
-    '[STEP_COUNT]',
   ];
   for (const source of sources) {
-    assert.match(xml, expressionRe(source), `missing expression binding for ${source}`);
+    assert.ok(xml.includes(source), `missing inline data binding for ${source}`);
   }
-  // Guard the prefix case explicitly: [DAY] must be the standalone token.
-  assert.ok(!/expression="\s*\[DAY_0_31\]\s*"/.test(xml),
-    '[DAY_0_31] is not a valid WFF v2 source; this project uses [DAY]');
+
+  // The hardcoded [STEP_COUNT] text was replaced by a real ComplicationSlot.
+  assert.ok(!/\[\s*STEP_COUNT\s*\]/.test(xml),
+    'raw [STEP_COUNT] text binding must be replaced by a ComplicationSlot');
+  assert.match(xml, /defaultSystemProvider="STEP_COUNT"/,
+    'expected a ComplicationSlot whose default provider is STEP_COUNT');
 
   // Time sources: implicit analog-clock binding instead of expression= params.
   const analogClock = xml.match(/<AnalogClock\b[^>]*>[\s\S]*?<\/AnalogClock>/);
@@ -241,6 +244,45 @@ counted('watchface.xml: SecondHand hides itself in AMBIENT via alpha=0', () => {
 counted('watchface.xml: day-of-month color uses red #FFE53935', () => {
   const xml = fs.readFileSync(WATCHFACE_XML, 'utf8');
   assert.match(xml, /#FF?E53935/i, 'expected red color #FFE53935 (or #E53935)');
+});
+
+counted('watchface.xml: defines a customizable ComplicationSlot with slotId="1"', () => {
+  const xml = fs.readFileSync(WATCHFACE_XML, 'utf8');
+  const m = xml.match(/<ComplicationSlot\b[^>]*>/);
+  assert.ok(m, 'expected a <ComplicationSlot> element');
+  const tag = m[0];
+  assert.match(tag, /slotId="1"/, 'ComplicationSlot must declare slotId="1"');
+  assert.match(tag, /isCustomizable="TRUE"/, 'ComplicationSlot must be customizable');
+  assert.match(tag, /x="171"/, 'ComplicationSlot x must be 171');
+  assert.match(tag, /y="268"/, 'ComplicationSlot y must be 268');
+  assert.match(tag, /width="108"/, 'ComplicationSlot width must be 108');
+  assert.match(tag, /height="108"/, 'ComplicationSlot height must be 108');
+  assert.match(tag, /supportedTypes="[^"]*SHORT_TEXT/, 'slot must support SHORT_TEXT');
+  assert.match(xml, /<BoundingOval\b/, 'slot must declare a <BoundingOval>');
+  assert.match(xml, /defaultSystemProvider="STEP_COUNT"/, 'default provider must be STEP_COUNT');
+  assert.match(xml, /<Complication\s+type="SHORT_TEXT"/, 'expected a SHORT_TEXT layout');
+  assert.match(xml, /\[COMPLICATION\.TEXT\]/, 'expected a [COMPLICATION.TEXT] binding');
+  const scene = xml.match(/<Scene\b[^>]*>[\s\S]*<\/Scene>/);
+  assert.ok(scene, 'expected a <Scene> block');
+  assert.ok(scene[0].indexOf('<ComplicationSlot') < scene[0].indexOf('<AnalogClock'),
+    'ComplicationSlot must be declared before <AnalogClock>');
+});
+
+counted('watchface.xml: date rows are centered on x=225 with font sizes 20 and 22', () => {
+  const xml = fs.readFileSync(WATCHFACE_XML, 'utf8');
+  const rows = Array.from(xml.matchAll(/<PartText\b([^>]*)>/g)).map((m) => m[1]);
+  const centered = rows.filter((attrs) => {
+    const xm = attrs.match(/x="(\d+)"/);
+    const wm = attrs.match(/width="(\d+)"/);
+    if (!xm || !wm) return false;
+    return Math.abs((Number(xm[1]) + Number(wm[1]) / 2) - 225) <= 5;
+  });
+  assert.ok(centered.length >= 2,
+    `expected at least two date rows centered on x=225, found ${centered.length}`);
+  assert.match(xml, /\[DAY_OF_WEEK_S\]/, 'weekday row must bind [DAY_OF_WEEK_S]');
+  assert.match(xml, /\[MONTH_S\]/, 'month row must bind [MONTH_S]');
+  assert.match(xml, /size="20"/, 'weekday row font size must be 20');
+  assert.match(xml, /size="22"/, 'month/day row font size must be 22');
 });
 
 /* ================================ C. Assets ============================== */
