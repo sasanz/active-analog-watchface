@@ -19,7 +19,9 @@
                 </PartImage>
                 <PartText height="36" width="92" x="8" y="50">
                     <Text align="CENTER" ellipsis="TRUE">
-                        <Font color="#FFF0F2F5" family="SYNC_TO_DEVICE" size="22" weight="NORMAL">[COMPLICATION.TEXT]</Font>
+                        <Font color="#FFF0F2F5" family="SYNC_TO_DEVICE" size="22" weight="NORMAL">
+                            <Template><![CDATA[%1$s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
                     </Text>
                 </PartText>
             </Complication>
@@ -30,7 +32,9 @@
                 </PartImage>
                 <PartText height="36" width="92" x="8" y="50">
                     <Text align="CENTER" ellipsis="TRUE">
-                        <Font color="#FFF0F2F5" family="SYNC_TO_DEVICE" size="22" weight="NORMAL">[COMPLICATION.TEXT]</Font>
+                        <Font color="#FFF0F2F5" family="SYNC_TO_DEVICE" size="22" weight="NORMAL">
+                            <Template><![CDATA[%1$s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
                     </Text>
                 </PartText>
             </Complication>
@@ -64,14 +68,20 @@
 
         <PartText x="150" y="96" width="150" height="28">
             <Text align="CENTER">
-                <Font family="SYNC_TO_DEVICE" size="20" weight="NORMAL" color="#FFC8CCD0">[DAY_OF_WEEK_S]</Font>
+                <Font family="SYNC_TO_DEVICE" size="20" weight="NORMAL" color="#FFC8CCD0">
+                    <Template><![CDATA[%1$s]]><Parameter expression="[DAY_OF_WEEK_S]" /></Template>
+                </Font>
             </Text>
         </PartText>
 
         <PartText x="145" y="130" width="160" height="32">
             <Text align="CENTER">
-                <Font family="SYNC_TO_DEVICE" size="22" weight="NORMAL" color="#FFC8CCD0">[MONTH_S]</Font>
-                <Font family="SYNC_TO_DEVICE" size="22" weight="NORMAL" color="#FFE53935"> [DAY_Z]</Font>
+                <Font family="SYNC_TO_DEVICE" size="22" weight="NORMAL" color="#FFC8CCD0">
+                    <Template><![CDATA[%1$s]]><Parameter expression="[MONTH_S]" /></Template>
+                </Font>
+                <Font family="SYNC_TO_DEVICE" size="22" weight="NORMAL" color="#FFE53935">
+                    <Template><![CDATA[ %1$s]]><Parameter expression="[DAY_Z]" /></Template>
+                </Font>
             </Text>
         </PartText>
 
