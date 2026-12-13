@@ -1,0 +1,2 @@
+/sdcard/wf4.png: 1 file pulled, 0 skipped. 0.7 MB/s (42653 bytes in 0.058s)
+42653

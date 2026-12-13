@@ -1,0 +1,5 @@
+GRADLE_EXIT: 
+APK: 58416 bytes 12/13/2026 15:05:45
+List of devices attached
+192.168.1.18:44081	device
+

@@ -376,3 +376,12 @@ counted('apk: debug APK exists (>50 KB) and aapt2 badging reports the package', 
   assert.match(out, new RegExp(PKG.replace(/\./g, '\\.')),
     `aapt2 dump must report ${PKG}; got: ${out.trim().slice(0, 300)}`);
 });
+
+counted('watch_face_info.xml: declares Editable=true so Wear OS shows the Edit button', () => {
+  const info = path.join(REPO, 'app', 'src', 'main', 'res', 'xml', 'watch_face_info.xml');
+  assert.ok(fs.existsSync(info), 'missing watch_face_info.xml');
+  const xml = fs.readFileSync(info, 'utf8');
+  assert.match(xml, /<Editable\s+value="true"\s*\/?>/,
+    'watch_face_info.xml must declare Editable value="true"; the WFF default is false and hides the Edit button');
+  assert.match(xml, /<Preview\s+value="[^"]+"\s*\/?>/, 'watch_face_info.xml must keep a Preview element');
+});

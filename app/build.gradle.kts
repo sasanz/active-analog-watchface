@@ -10,8 +10,8 @@ android {
         applicationId = "com.activeanalog.watchface"
         minSdk = 34
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 5
+        versionName = "1.1.3"
     }
 
     buildTypes {

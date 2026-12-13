@@ -1,0 +1,19 @@
+
+Length LastWriteTime
+------ -------------
+ 59307 12/13/2026 2:39:25 PM
+
+=== install 44081 ===
+Performing Streamed Install
+Success
+=== install TLS ===
+adb.exe: device 'adb-RFAY7038V6F-RqNYAk._adb-tls-connect._tcp' not found
+=== version 44081 ===
+
+    versionCode=2 minSdk=34 targetSdk=34
+    versionName=1.1.0
+
+=== version TLS ===
+=== screenshot TLS ===
+adb.exe: device 'adb-RFAY7038V6F-RqNYAk._adb-tls-connect._tcp' not found
+adb: error: failed to get feature set: device 'adb-RFAY7038V6F-RqNYAk._adb-tls-connect._tcp' not found
