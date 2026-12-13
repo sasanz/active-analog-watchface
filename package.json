@@ -1,0 +1,12 @@
+{
+  "name": "active-analog-watchface",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Active Analog — Wear OS Watch Face Format v2 watch face",
+  "scripts": {
+    "assets": "node tools/generate-assets.js",
+    "test:unit": "node --test tests/unit-test.js",
+    "test:e2e": "powershell -ExecutionPolicy Bypass -File tests/e2e-emulator.ps1",
+    "test": "npm run test:unit && npm run test:e2e"
+  }
+}

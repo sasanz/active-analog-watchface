@@ -1,0 +1,8 @@
+node_modules/
+app/build/
+.gradle/
+local.properties
+*.iml
+.idea/
+previews/crop_*.png
+/build/

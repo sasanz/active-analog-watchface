@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450">
+    <Metadata key="CLOCK_TYPE" value="ANALOG" />
+    <Metadata key="PREVIEW_TIME" value="10:10:35" />
+    <Scene backgroundColor="#FF000000">
+
+        <PartImage x="0" y="0" width="450" height="450">
+            <Variant mode="AMBIENT" target="alpha" value="115" />
+            <Image resource="dial_bg" />
+        </PartImage>
+
+        <AnalogClock x="0" y="0" width="450" height="450">
+            <HourHand resource="hand_hour" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" />
+            <MinuteHand resource="hand_minute" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" />
+            <SecondHand resource="hand_second" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <Sweep frequency="15" />
+            </SecondHand>
+        </AnalogClock>
+
+        <Group name="date_line" x="145" y="108" width="110" height="56">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <PartText x="10" y="0" width="90" height="24">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="16" weight="NORMAL" slant="NORMAL" color="#FFB8BCC0">
+                        <Template><![CDATA[%1$s]]>
+                            <Parameter expression="[DAY_OF_WEEK_S]" />
+                        </Template>
+                    </Font>
+                </Text>
+            </PartText>
+            <PartText x="0" y="30" width="58" height="26">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="17" weight="NORMAL" slant="NORMAL" color="#FFB8BCC0">
+                        <Template><![CDATA[%1$s]]>
+                            <Parameter expression="[MONTH_S]" />
+                        </Template>
+                    </Font>
+                </Text>
+            </PartText>
+            <PartText x="58" y="30" width="42" height="26">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="17" weight="NORMAL" slant="NORMAL" color="#FFE53935">
+                        <Template><![CDATA[%1$s]]>
+                            <Parameter expression="[DAY_Z]" />
+                        </Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <Group name="steps" x="0" y="0" width="450" height="450">
+            <PartText x="185" y="318" width="80" height="28">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="18" weight="NORMAL" slant="NORMAL" color="#FFE8EAED">
+                        <Template><![CDATA[%1$s]]>
+                            <Parameter expression="[STEP_COUNT]" />
+                        </Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+    </Scene>
+</WatchFace>
