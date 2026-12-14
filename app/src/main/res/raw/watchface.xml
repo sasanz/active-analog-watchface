@@ -9,7 +9,7 @@
             <Image resource="dial_bg" />
         </PartImage>
 
-        <ComplicationSlot height="108" isCustomizable="TRUE" slotId="1" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE" width="108" x="171" y="268">
+        <ComplicationSlot height="108" isCustomizable="TRUE" slotId="1" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY" width="108" x="171" y="268">
             <BoundingOval height="108" width="108" x="0" y="0" />
             <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT" />
             <Complication type="SHORT_TEXT">
@@ -25,13 +25,27 @@
                 </PartText>
             </Complication>
             <Complication type="RANGED_VALUE">
-                <PartImage height="28" width="28" x="40" y="16">
+                <PartImage height="26" width="26" x="41" y="10">
                     <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                 </PartImage>
-                <PartText height="36" width="92" x="8" y="50">
+                <PartText height="18" width="92" x="8" y="40">
+                    <Text align="CENTER" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="13" weight="NORMAL" color="#FFC8CCD0">
+                            <Template><![CDATA[%1$s]]><Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+                <PartText height="34" width="92" x="8" y="60">
                     <Text align="CENTER" ellipsis="TRUE">
                         <Font family="SYNC_TO_DEVICE" size="22" weight="NORMAL" color="#FFF0F2F5">
-                            <Template><![CDATA[%1$s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                            <Template><![CDATA[%1$s]]><Parameter expression="[COMPLICATION.RANGED_VALUE_VALUE]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+                <PartText height="1" width="1" x="0" y="107">
+                    <Text ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="1" weight="NORMAL" color="#00000000">
+                            <Template><![CDATA[%1$s|%2$s]]><Parameter expression="[COMPLICATION.RANGED_VALUE_MIN]" /><Parameter expression="[COMPLICATION.RANGED_VALUE_MAX]" /></Template>
                         </Font>
                     </Text>
                 </PartText>

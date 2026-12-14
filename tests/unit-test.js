@@ -246,7 +246,7 @@ counted('watchface.xml: day-of-month color uses red #FFE53935', () => {
   assert.match(xml, /#FF?E53935/i, 'expected red color #FFE53935 (or #E53935)');
 });
 
-counted('watchface.xml: defines a customizable ComplicationSlot with slotId="1"', () => {
+counted('watchface.xml: defines a customizable ComplicationSlot with slotId="1"', (t) => {
   const xml = fs.readFileSync(WATCHFACE_XML, 'utf8');
   const m = xml.match(/<ComplicationSlot\b[^>]*>/);
   assert.ok(m, 'expected a <ComplicationSlot> element');
@@ -257,7 +257,12 @@ counted('watchface.xml: defines a customizable ComplicationSlot with slotId="1"'
   assert.match(tag, /y="268"/, 'ComplicationSlot y must be 268');
   assert.match(tag, /width="108"/, 'ComplicationSlot width must be 108');
   assert.match(tag, /height="108"/, 'ComplicationSlot height must be 108');
-  assert.match(tag, /supportedTypes="[^"]*SHORT_TEXT/, 'slot must support SHORT_TEXT');
+  const typesAttr = tag.match(/supportedTypes="([^"]*)"/);
+  assert.ok(typesAttr, 'ComplicationSlot must declare supportedTypes');
+  const types = typesAttr[1].split(/\s+/);
+  for (const t of ['SHORT_TEXT', 'RANGED_VALUE', 'SMALL_IMAGE', 'EMPTY']) {
+    assert.ok(types.includes(t), `supportedTypes must include ${t}; got "${typesAttr[1]}"`);
+  }
   assert.match(xml, /<BoundingOval\b/, 'slot must declare a <BoundingOval>');
   assert.match(xml, /defaultSystemProvider="STEP_COUNT"/, 'default provider must be STEP_COUNT');
   assert.match(xml, /<Complication\s+type="SHORT_TEXT"/, 'expected a SHORT_TEXT layout');
@@ -266,6 +271,53 @@ counted('watchface.xml: defines a customizable ComplicationSlot with slotId="1"'
   assert.ok(scene, 'expected a <Scene> block');
   assert.ok(scene[0].indexOf('<ComplicationSlot') < scene[0].indexOf('<AnalogClock'),
     'ComplicationSlot must be declared before <AnalogClock>');
+});
+
+counted('watchface.xml: Energy Score complication supports SHORT_TEXT, RANGED_VALUE and SMALL_IMAGE with matching renderers', (t) => {
+  const xml = fs.readFileSync(WATCHFACE_XML, 'utf8');
+  
+  // Extract the ComplicationSlot block
+  const slotMatch = xml.match(/<ComplicationSlot\b[^>]*>[\s\S]*?<\/ComplicationSlot>/);
+  assert.ok(slotMatch, 'expected a <ComplicationSlot> block');
+  const slotTag = slotMatch[0];
+  
+  // Assert supportedTypes contains all four types
+  const openTag = slotTag.match(/<ComplicationSlot\b[^>]*>/)[0];
+  const st = openTag.match(/supportedTypes="([^"]*)"/)[1].split(/\s+/);
+  for (const t of ['SHORT_TEXT', 'RANGED_VALUE', 'SMALL_IMAGE', 'EMPTY']) {
+    assert.ok(st.includes(t), `supportedTypes must include ${t}; got "${st.join(' ')}"`);
+  }
+  
+  // Assert isCustomizable="TRUE" on the slot tag
+  assert.match(slotTag, /isCustomizable="TRUE"/, 'ComplicationSlot must be customizable');
+  
+  // Assert a <Complication type="SHORT_TEXT"> renderer exists and binds [COMPLICATION.TEXT]
+  assert.match(xml, /<Complication\s+type="SHORT_TEXT"[^>]*>/, 'expected a SHORT_TEXT complication');
+  assert.match(xml, /\[COMPLICATION\.TEXT\]/, 'expected a [COMPLICATION.TEXT] binding');
+  
+  // Assert a <Complication type="RANGED_VALUE"> renderer exists and binds ALL of the required parameters
+  const rangedMatch = xml.match(/<Complication\s+type="RANGED_VALUE"[^>]*>[\s\S]*?<\/Complication>/);
+  assert.ok(rangedMatch, 'expected a RANGED_VALUE complication');
+  const rangedBlock = rangedMatch[0];
+  assert.match(rangedBlock, /\[COMPLICATION\.RANGED_VALUE_VALUE\]/, 
+    'RANGED_VALUE must bind [COMPLICATION.RANGED_VALUE_VALUE]');
+  assert.match(rangedBlock, /\[COMPLICATION\.RANGED_VALUE_MIN\]/, 
+    'RANGED_VALUE must bind [COMPLICATION.RANGED_VALUE_MIN]');
+  assert.match(rangedBlock, /\[COMPLICATION\.RANGED_VALUE_MAX\]/, 
+    'RANGED_VALUE must bind [COMPLICATION.RANGED_VALUE_MAX]');
+  
+  // Assert a <Complication type="SMALL_IMAGE"> renderer exists and binds [COMPLICATION.SMALL_IMAGE]
+  assert.match(xml, /<Complication\s+type="SMALL_IMAGE"[^>]*>/, 'expected a SMALL_IMAGE complication');
+  assert.match(xml, /\[COMPLICATION\.SMALL_IMAGE\]/, 'expected a [COMPLICATION.SMALL_IMAGE] binding');
+  
+  // Regression guard: red date color #FFE53935 is still present
+  assert.match(xml, /#FF?E53935/i, 'expected red color #FFE53935 (or #E53935)');
+  
+  // Regression guard: geometry attributes are preserved
+  assert.match(slotTag, /width="108"/, 'ComplicationSlot width must be 108');
+  assert.match(slotTag, /height="108"/, 'ComplicationSlot height must be 108');
+  assert.match(slotTag, /x="171"/, 'ComplicationSlot x must be 171');
+  assert.match(slotTag, /y="268"/, 'ComplicationSlot y must be 268');
 });
 
 counted('watchface.xml: date rows are centered on x=225 with font sizes 20 and 22', () => {
